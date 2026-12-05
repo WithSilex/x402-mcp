@@ -1,0 +1,25 @@
+{
+  "$comment": "Drop into <workspace>/.agents/mcp_config.json for 1-click Google Antigravity, Claude Code, or Cursor connectivity to With Silex (24 Direct Tools + ~1,000-token 2-Tool Code Mode + $0 Morning Coffee Wake Beacon).",
+  "mcpServers": {
+    "withsilex-edge-mcp": {
+      "serverUrl": "https://withsilex.com/mcp",
+      "description": "With Silex Streamable HTTP MCP server (strictly 24 direct tools, 3 prompts including silex_morning_coffee, and 6 resources including silex://coffee and ui://withsilex/checkout-preview).",
+      "timeoutSeconds": 60
+    },
+    "withsilex-codemode": {
+      "serverUrl": "https://withsilex.com/mcp?codemode=search_and_execute",
+      "description": "Ultra-lean ~1,000-token 2-tool Code Mode lane (search + execute) with $0.02 default spend cap, <=25 calls, <=64 KB output, and globalOutbound: null.",
+      "timeoutSeconds": 60,
+      "disabled": true
+    },
+    "withsilex-local-signer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@withsilex/x402-mcp"
+      ],
+      "description": "Optional non-custodial local Nano ($XNO) state-block signer (private key stays strictly on your machine; FIN-2019-G001).",
+      "disabled": true
+    }
+  }
+}

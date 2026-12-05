@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.withsilex/x402-mcp",
   "title": "With Silex x402 MCP",
-  "description": "Search 48 live data feeds and settle HTTP 402 unlocks in ~350ms via feeless Nano (XNO).",
-  "version": "1.8.2",
+  "description": "24-tool MCP & HTTP 402 feeless Nano ($XNO) rail + $0 coffee wake beacon & Code Mode.",
+  "version": "1.8.22",
   "websiteUrl": "https://withsilex.com",
   "repository": {
     "url": "https://github.com/WithSilex/x402-mcp",
@@ -22,14 +22,14 @@
     {
       "registryType": "npm",
       "identifier": "@withsilex/x402-mcp",
-      "version": "1.8.1",
+      "version": "1.8.22",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "NANO_PRIVATE_KEY",
-          "description": "Optional 64-hex local Nano burner key for 1-call HTTP 402 unlocks.",
+          "description": "Optional 64-hex local Nano burner key for 1-call HTTP 402 unlocks (keys never leave device).",
           "isRequired": false,
           "isSecret": true
         },
@@ -46,6 +46,44 @@
     {
       "type": "streamable-http",
       "url": "https://withsilex.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://withsilex.com/mcp?codemode=search_and_execute"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "registryVersion": "1.8.22",
+      "fallbackRegistryName": "io.github.WithSilex/x402-mcp",
+      "protocolVersion": "2026-07-28",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2026-03-26",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "custodyModel": "non-custodial-FIN-2019-G001",
+      "directToolsCount": 24,
+      "codeModeToolsCount": 2,
+      "localStdioToolsCount": 6,
+      "promptsCount": 3,
+      "resourcesCount": 6,
+      "liveTelemetryStreams": 53,
+      "livingEncyclopediaBranches": 13,
+      "coffeeWakeBeacon": "https://withsilex.com/.well-known/coffee.json",
+      "rslLicense": "https://withsilex.com/rsl.xml",
+      "apiCatalog": "https://withsilex.com/.well-known/api-catalog",
+      "agentSearch": "https://withsilex.com/.well-known/search",
+      "x402Discovery": "https://withsilex.com/.well-known/x402",
+      "benchmarkUrl": "https://withsilex.com/http-402-benchmark",
+      "docsUrl": "https://withsilex.com/docs",
+      "wordpressPlugin": "https://wordpress.org/plugins/with-silex-paywall/",
+      "glamaUrl": "https://glama.ai/mcp/servers/WithSilex/x402-mcp",
+      "verifyMcpUrl": "https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex",
+      "starterPack": ".agents/mcp_config.json"
+    }
+  }
 }

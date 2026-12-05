@@ -1,7 +1,7 @@
 {
   "name": "@withsilex/x402-mcp",
-  "version": "1.8.1",
-  "description": "Official Model Context Protocol (MCP) server for With Silex HTTP 402 & Nano (XNO) ~350ms autonomous data unlocks across 48 real-time telemetry subdomains.",
+  "version": "1.8.22",
+  "description": "Official Model Context Protocol (MCP) server for With Silex HTTP 402 & feeless Nano (XNO) ~350ms unlocks (24 direct + 2 Code Mode remote tools, 6 local stdio tools, $0 coffee wake beacon).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",
@@ -11,13 +11,19 @@
   },
   "files": [
     "bin/",
+    ".agents/",
     "index.js",
     "README.md",
+    "SECURITY.md",
     "LICENSE",
     "server.json",
     "glama.json",
     "smithery.yaml"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "start": "node ./bin/cli.js"
   },
@@ -32,7 +38,9 @@
     "ai-agents",
     "withsilex",
     "claude",
-    "cursor"
+    "cursor",
+    "antigravity",
+    "rsl"
   ],
   "repository": {
     "type": "git",
@@ -43,9 +51,9 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "nanocurrency": "^2.4.2",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "mcpName": "com.withsilex/x402-mcp"
 }
