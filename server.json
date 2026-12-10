@@ -3,7 +3,7 @@
   "name": "com.withsilex/x402-mcp",
   "title": "With Silex x402 MCP",
   "description": "24-tool MCP & HTTP 402 feeless Nano ($XNO) rail + $0 coffee wake beacon & Code Mode.",
-  "version": "1.8.22",
+  "version": "1.8.23",
   "websiteUrl": "https://withsilex.com",
   "repository": {
     "url": "https://github.com/WithSilex/x402-mcp",
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "@withsilex/x402-mcp",
-      "version": "1.8.22",
+      "version": "1.8.23",
       "transport": {
         "type": "stdio"
       },
@@ -54,7 +54,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "registryVersion": "1.8.22",
+      "registryVersion": "1.8.23",
       "fallbackRegistryName": "io.github.WithSilex/x402-mcp",
       "protocolVersion": "2026-07-28",
       "supportedProtocolVersions": [

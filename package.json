@@ -1,6 +1,6 @@
 {
   "name": "@withsilex/x402-mcp",
-  "version": "1.8.22",
+  "version": "1.8.23",
   "description": "Official Model Context Protocol (MCP) server for With Silex HTTP 402 & feeless Nano (XNO) ~350ms unlocks (24 direct + 2 Code Mode remote tools, 6 local stdio tools, $0 coffee wake beacon).",
   "license": "MIT",
   "type": "module",
