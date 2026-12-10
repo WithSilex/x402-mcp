@@ -6,6 +6,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.withsilex%2Fx402--mcp-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.withsilex/x402-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
 [![VerifyMCP](https://verifymcp.io/badge/com-withsilex-x402-mcp/withsilex.svg)](https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/withsilex/x402-mcp)
 
 <a href="https://glama.ai/mcp/servers/WithSilex/x402-mcp"><img src="https://glama.ai/mcp/servers/WithSilex/x402-mcp/badges/score.svg" alt="x402-mcp MCP server on Glama" /></a>
 
@@ -15,7 +16,7 @@ Official Model Context Protocol (MCP `2026-07-28`) server, non-custodial local s
 - **Remote Streamable HTTP MCP (`https://withsilex.com/mcp`, protocol `2026-07-28`):** **24 Direct Tools + 2 Code-Mode Tools** (`$0` discovery + sub-cent `HTTP 402` `x402 v2` Nano `$XNO` settlement from `0.001 XNO` / `~$0.0003`, `~350ms` finality, `$0` gas, `99%` creator keep; `3` prompts and `6` resources including `silex://coffee` and `ui://withsilex/checkout-preview`) + **6 Auto-Signing Local Stdio Tools** (`npx -y @withsilex/x402-mcp`).
 - **Polyglot HTTP 402 & MCP Payment `_meta`:** Every `402` emits `PAYMENT-REQUIRED` (`x402 v2`), `WWW-Authenticate: Payment` (`draft-httpauth-payment` / `MPP`, `method="nano"`, `intent="charge"`), and `Content-Usage: train-ai=n, search=y`; accepts `PAYMENT-SIGNATURE`, `X-Payment`, or `Authorization: Payment <base64url>`; returns dual `PAYMENT-RESPONSE` + `Payment-Receipt`. On `/mcp`, paid tools advertise `_meta["org.paymentauth/price"]`, `tools/call` accepts both `params._meta["x402/payment"]` and `params._meta["org.paymentauth/credential"]` and returns `_meta["org.paymentauth/receipt"]`, and `/mcp?payment=mpp` emits JSON-RPC `-32042` (`Payment Required`) challenges.
 - **Browser WebMCP (`document.modelContext` & `navigator.modelContext`):** 4 read-only imperative `silex_web_*` tools + 1 declarative Ask Lumen `<form>` tool (5 WebMCP tools total) auto-registered on Chrome 149+/160+ without touching frozen `kit.js`.
-- **Verification Directories:** [x402-list.com](https://x402-list.com/services/with-silex?utm_source=badge&utm_medium=referral&utm_campaign=embed) | [Glama](https://glama.ai/mcp/servers/WithSilex/x402-mcp) | [VerifyMCP](https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex)
+- **Verification Directories:** [x402-list.com](https://x402-list.com/services/with-silex?utm_source=badge&utm_medium=referral&utm_campaign=embed) | [Glama](https://glama.ai/mcp/servers/WithSilex/x402-mcp) | [VerifyMCP](https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex) | [mcpservers.org](https://mcpservers.org/servers/withsilex/x402-mcp)
 - **Official WordPress.org Plugin:** **With Silex Paywall (`with-silex-paywall v1.2.10`)** — live in the official WordPress.org Plugin Directory with 1-click browser Live Preview ([wordpress.org/plugins/with-silex-paywall/](https://wordpress.org/plugins/with-silex-paywall/)) | **Docs:** [withsilex.com/docs](https://withsilex.com/docs)
 
 ---
