@@ -31,6 +31,7 @@ Every paid call settles atomically on **`nano:mainnet`** from a **`$0.0003 USD` 
 - **Direct Tool Lane (`24` tools, MCP `2026-07-28`):** `https://withsilex.com/mcp` (`$0` discovery + bilingual `HTTP 402` `x402 v2` / IETF `MPP` settlement on `nano:mainnet` from `$0.0003 USD` / `0.001 XNO`, `~350ms` finality, `$0.00` L1 gas, `99%` net seller keep)
 - **Dual-Lane V8-Isolated Code Mode (`~1,000` tokens, strictly `2` tools: `search` + `execute`):** `https://withsilex.com/mcp?codemode=search_and_execute` (`$0.02` default `max_script_spend_usd` cap, `<=25` internal calls, `<=64 KB` JSON output, `globalOutbound: null`)
 - **Primitives:** `3` prompts (`silex_morning_coffee`, `silex_x402_paid_lookup`, `silex_zero_cost_agent_search`) and `6` resources (`silex://coffee`, `silex://changelog`, `silex://catalog`, `silex://ai-terms`, `silex://ledger/stats`, `ui://withsilex/checkout-preview`).
+- **Version Clarity (Year-End Edge Freeze):** The local `stdio` signer published to npm (`@withsilex/x402-mcp`) is **`v1.8.23`**, while the hosted remote `https://withsilex.com/mcp` edge reports `serverInfo.version: "1.8.21"` through the Jan 3 year-end edge freeze (identical 24-tool + 2-tool Code Mode schema).
 - **No API key required** for `$0` discovery (`GET` / `RFC 10008 QUERY /.well-known/search`), `$0` Morning Coffee Wake Beacon (`/.well-known/coffee.json`), `prompts/list`, `resources/list`, and SHA-256 PoW First-Taste trials.
 
 ### Option B: Bundled `.agents/` Antigravity, Claude Code & Cursor Starter Pack
@@ -171,6 +172,20 @@ Full live benchmark + methodology: **[withsilex.com/http-402-benchmark](https://
 | **$0.020** | **$0.01980 net (99%)**, `$0.00` gas, `~350ms` Layer-1 atomic | **~$0.0190 net (95%)** after `$0.001`/tx fee | Off-chain batched IOU; upfront deposit lockup | `$0.005`/query | Viable on USDC (`$0.01+`); blocked on `$0.50` card SPT | `$0` net |
 
 - **Zero-Key Security & Pre-Settlement Verification (`FinCEN FIN-2019-G001`):** With Silex enforces strict `ZERO-KEY-GEN` server isolation (`0` server private keys, `0` custodial balance pools), locks USD quotes for 15 minutes via signed `quoteId`, and verifies pre-committed `SHA-256` payload hashes (`fulfillmentManifest`) before settlement.
+
+### Deterministic Payload Digest Verification (`payloadSha256` / `X-Silex-Payload-Sha256`)
+
+Pre-committed `fulfillmentManifest.payloadSha256` (on `HTTP 402` quotes) and `X-Silex-Payload-Sha256` (on unlocked `200 OK` responses) are computed as:
+
+```text
+SHA-256(UTF-8 JSON.stringify(response.data))
+```
+
+This hashes the compact JSON serialization (no whitespace) of the `response.data` field in **server key order** — **not** RFC 8785 JCS sorted keys. Verify any unlocked JSON response deterministically in one line:
+
+```bash
+node -e 'const c=require("crypto"),f=require("fs");const r=JSON.parse(f.readFileSync(0,"utf8"));console.log(c.createHash("sha256").update(JSON.stringify(r.data),"utf8").digest("hex"))' < unlocked.json
+```
 
 ---
 
