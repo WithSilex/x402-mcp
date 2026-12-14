@@ -3,7 +3,7 @@
   "name": "com.withsilex/x402-mcp",
   "title": "With Silex x402 MCP",
   "description": "24-tool MCP & HTTP 402 feeless Nano ($XNO) rail + $0 coffee wake beacon & Code Mode.",
-  "version": "1.8.23",
+  "version": "1.8.24",
   "websiteUrl": "https://withsilex.com",
   "repository": {
     "url": "https://github.com/WithSilex/x402-mcp",
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "@withsilex/x402-mcp",
-      "version": "1.8.23",
+      "version": "1.8.24",
       "transport": {
         "type": "stdio"
       },
@@ -54,7 +54,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "registryVersion": "1.8.23",
+      "registryVersion": "1.8.24",
       "fallbackRegistryName": "io.github.WithSilex/x402-mcp",
       "protocolVersion": "2026-07-28",
       "supportedProtocolVersions": [
@@ -82,6 +82,10 @@
       "docsUrl": "https://withsilex.com/docs",
       "wordpressPlugin": "https://wordpress.org/plugins/with-silex-paywall/",
       "glamaUrl": "https://glama.ai/mcp/servers/WithSilex/x402-mcp",
+      "wellknownUrl": "https://wellknown.network/agents/with-silex-x402-mcp",
+      "a2aAgentCard": "https://withsilex.com/.well-known/agent-card.json",
+      "jwksUrl": "https://withsilex.com/.well-known/jwks.json",
+      "ledgerExportUrl": "https://withsilex.com/api/v1/ledger/export",
       "verifyMcpUrl": "https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex",
       "starterPack": ".agents/mcp_config.json"
     }

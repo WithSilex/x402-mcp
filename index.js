@@ -6,7 +6,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import * as nanocurrency from "nanocurrency";
 import { z } from "zod";
 
-const PKG_VERSION = "1.8.22";
+const PKG_VERSION = "1.8.24";
 const USER_AGENT = `WithSilex-MCP/${PKG_VERSION}`;
 const BASE_URL = process.env.SILEX_BASE_URL || "https://withsilex.com";
 const NANO_RPCS = ["https://rpc.nano.to", "https://rainstorm.city/api"];
@@ -44,6 +44,7 @@ export function printCliHelp() {
     "Usage:",
     "  npx -y @withsilex/x402-mcp                    Start stdio MCP server (reads NANO_PRIVATE_KEY or ~/.withsilex/agent-wallet.json)",
     "  npx -y @withsilex/x402-mcp --bootstrap-wallet Create/verify ~/.withsilex/agent-wallet.json (0600) & fetch live USDC/SOL -> XNO quote",
+    "  npx -y @withsilex/x402-mcp --export-receipts [--wallet <nano_...>] [--month YYYY-MM] [--format csv|json|ubl] [--out <file>]",
     "  npx -y @withsilex/x402-mcp --help             Show this help message",
     "",
     "Zero-Funds Free Trial: GET https://withsilex.com/api/x402/first-taste ($0.00 SHA-256 PoW unlock)",
@@ -133,6 +134,42 @@ export async function runBootstrapWalletCli({ walletPath = "", force = false, of
   ].join("\n"));
 
   return { ok: true, createdNew, walletPath: targetPath, address: wallet.address, quoteData };
+}
+
+export async function runExportReceiptsCli({ wallet = "", month = "", format = "csv", outPath = "", fetchFn = fetch } = {}) {
+  let targetWallet = String(wallet || "").trim();
+  if (!targetWallet) {
+    const localKey = resolveLocalPrivateKey();
+    if (localKey.address) targetWallet = localKey.address;
+    else if (HEX64_RE.test(localKey.privateKey)) {
+      const pub = nanocurrency.derivePublicKey(localKey.privateKey);
+      targetWallet = nanocurrency.deriveAddress(pub, { useNanoPrefix: true });
+    }
+  }
+  const targetMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(String(month || "").trim())
+    ? String(month).trim()
+    : new Date().toISOString().slice(0, 7);
+  const fmt = ["csv", "json", "ubl"].includes(String(format || "").toLowerCase())
+    ? String(format).toLowerCase()
+    : "csv";
+  const qs = new URLSearchParams({ month: targetMonth, format: fmt });
+  if (targetWallet) qs.set("wallet", targetWallet);
+  const exportUrl = `${BASE_URL}/api/v1/ledger/export?${qs.toString()}`;
+  const res = await fetchFn(exportUrl, {
+    headers: { Accept: fmt === "json" ? "application/json" : (fmt === "ubl" ? "application/xml" : "text/csv"), "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(10000)
+  });
+  const body = await res.text();
+  if (!res.ok) {
+    throw new Error(`Export failed (HTTP ${res.status}): ${body.slice(0, 240)}`);
+  }
+  if (outPath) {
+    fs.writeFileSync(path.resolve(outPath), body, "utf8");
+    console.log(`[withsilex/x402-mcp] Exported ${fmt.toUpperCase()} 402 statement (${targetMonth}) to ${path.resolve(outPath)}`);
+  } else {
+    process.stdout.write(body);
+  }
+  return { ok: true, format: fmt, month: targetMonth, wallet: targetWallet || "all_public", bytes: Buffer.byteLength(body, "utf8") };
 }
 
 async function rpcCall(bodyObj) {
