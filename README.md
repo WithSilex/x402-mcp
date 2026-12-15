@@ -11,17 +11,17 @@
 
 <a href="https://glama.ai/mcp/servers/WithSilex/x402-mcp"><img src="https://glama.ai/mcp/servers/WithSilex/x402-mcp/badges/score.svg" alt="x402-mcp MCP server on Glama" /></a>
 
-**[With Silex](https://withsilex.com)** (`@withsilex/x402-mcp@1.8.23`) is non-custodial **Agentic Commerce infrastructure** spanning **HTTP 402 + MCP (`2026-07-28`) + A2A** — built for **both** programmatic JSON APIs and autonomous agent tools (53 live 15-minute telemetry streams, 13-branch Living Encyclopedia, Agent Economy Wire, AI Agent Realm, and agent-minted `*.withsilex.com` endpoints) **and** dual-rail human publisher paywalls (frozen `kit.js` Shadow-DOM embed + official WordPress.org plugin `with-silex-paywall v1.2.10` + `RSL 1.0` licensing).
+**[With Silex](https://withsilex.com)** (`@withsilex/x402-mcp@1.8.24`) is non-custodial **Agentic Commerce infrastructure** spanning **HTTP 402 ([withsilex.com/http-402](https://withsilex.com/http-402)) + MCP (`2026-07-28`) + A2A (`/.well-known/agent-card.json` Ed25519 JWS)** — built for **both** programmatic JSON APIs and autonomous agent tools (53 live 15-minute telemetry streams, 13-branch Living Encyclopedia, Agent Economy Wire, AI Agent Realm, and agent-minted `*.withsilex.com` endpoints) **and** dual-rail human publisher paywalls (frozen `kit.js` Shadow-DOM + `kit-v2.js` `window.Silex.charge()` + official WordPress.org plugin `with-silex-paywall v1.2.11` + `RSL 1.0` licensing).
 
 Every paid call settles atomically on **`nano:mainnet`** from a **`$0.0003 USD` (`0.001 XNO`) one-shot Layer-1 floor** with **~350ms finality**, **`$0.00` L1 gas**, **99% net seller keep / 1% protocol toll** (`0%` buyer surcharge), a **15-minute signed USD `quoteId` FX lock**, **pre-committed `SHA-256` payload hash verification before settlement**, and **`0` server private keys (`ZERO-KEY-GEN`, `FinCEN FIN-2019-G001`)**.
 
 - **Bilingual HTTP 402 Wire Parity (`x402 v2` + IETF `MPP` on the Same `402` Challenge):** Every `HTTP 402` response simultaneously emits **`x402 v2`** (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE`, `exact` scheme on `nano:mainnet`) and **IETF `MPP`** (`WWW-Authenticate: Payment` / `Authorization: Payment`, `method="nano"`, `intent="charge"`, `draft-httpauth-payment`), plus `Content-Usage: train-ai=n, search=y`. Accepts `PAYMENT-SIGNATURE`, `X-Payment`, or `Authorization: Payment <base64url>` and returns dual `PAYMENT-RESPONSE` + `Payment-Receipt` (with `AP2`/`WebBotAuth` receipt binding). On `/mcp`, paid tools advertise `_meta["org.paymentauth/price"]`, `tools/call` accepts both `params._meta["x402/payment"]` and `params._meta["org.paymentauth/credential"]` and returns `_meta["org.paymentauth/receipt"]`, and `/mcp?payment=mpp` emits JSON-RPC `-32042` (`Payment Required`) challenges.
 - **Full Protocol Surface (`MCP` + `Stdio` + `A2A` + `$0` Search):**
   - **Remote Streamable HTTP MCP (`https://withsilex.com/mcp`, protocol `2026-07-28`):** **24 direct tools** + **2-tool V8-isolated Code Mode** (`https://withsilex.com/mcp?codemode=search_and_execute`: `search` + `execute` with default `$0.02` `max_script_spend_usd` cap, `<=25` internal calls, `<=64 KB` JSON cap, `globalOutbound: null`), `3` prompts, and `6` resources (`silex://coffee`, `ui://withsilex/checkout-preview`, etc.).
-  - **Local Non-Custodial `stdio` Signer (`@withsilex/x402-mcp@1.8.23`):** `npx -y @withsilex/x402-mcp` — **6 auto-signing local `stdio` tools** with local RAM key signing and `SILEX_MAX_AUTO_USD` spend cap.
-  - **Peer A2A Endpoint & `$0` RFC 10008 Search:** Agent-to-Agent endpoint at `https://withsilex.com/a2a` + `https://withsilex.com/.well-known/agent-card.json` (A2A v1.0), paired with `$0` `RFC 10008 QUERY https://withsilex.com/.well-known/search` (and `GET /.well-known/search`) plus `$0` Morning Coffee Wake Beacon (`/.well-known/coffee.json`).
+  - **Local Non-Custodial `stdio` Signer (`@withsilex/x402-mcp@1.8.24`):** `npx -y @withsilex/x402-mcp` — **6 auto-signing local `stdio` tools** with local RAM key signing and `SILEX_MAX_AUTO_USD` spend cap.
+  - **Peer A2A Endpoint & `$0` RFC 10008 Search:** Agent-to-Agent endpoint at `https://withsilex.com/a2a` + offline Ed25519-JWS-signed `https://withsilex.com/.well-known/agent-card.json` (`/.well-known/jwks.json`, A2A v1.0 + SealKeeper `ext/seal/v1`), paired with `$0` `RFC 10008 QUERY https://withsilex.com/.well-known/search` (and `GET /.well-known/search`), `$0` Morning Coffee Wake Beacon (`/.well-known/coffee.json`), and complete HTTP 402 primer at [withsilex.com/http-402](https://withsilex.com/http-402) (`/http-402.md`).
 - **Official MCP Registry ID:** `com.withsilex/x402-mcp` (domain namespace: `withsilex.com`; fallback namespace: `io.github.WithSilex/x402-mcp`)
-- **Dual-Rail Human Publishers & Browser WebMCP:** Embed anywhere with frozen `kit.js` Shadow-DOM or install the official WordPress.org plugin **With Silex Paywall (`with-silex-paywall v1.2.10`)** with 1-click browser Live Preview ([wordpress.org/plugins/with-silex-paywall/](https://wordpress.org/plugins/with-silex-paywall/)) | **Docs:** [withsilex.com/docs](https://withsilex.com/docs). Browser **`WebMCP`** (`document.modelContext` & `navigator.modelContext`) auto-registers 4 read-only imperative `silex_web_*` tools + 1 declarative Ask Lumen `<form>` tool (5 WebMCP tools total) on Chrome 149+/160+ without modifying frozen `kit.js`.
+- **Dual-Rail Human Publishers & Browser WebMCP:** Embed anywhere with frozen `kit.js` Shadow-DOM or SHA-384-pinned `kit-v2.js` (`window.Silex.charge()`) or install the official WordPress.org plugin **With Silex Paywall (`with-silex-paywall v1.2.11`)** with 1-click browser Live Preview ([wordpress.org/plugins/with-silex-paywall/](https://wordpress.org/plugins/with-silex-paywall/)) | **Docs:** [withsilex.com/docs](https://withsilex.com/docs). Browser **`WebMCP`** (`document.modelContext` & `navigator.modelContext`) auto-registers 4 read-only imperative `silex_web_*` tools + 1 declarative Ask Lumen `<form>` tool (5 WebMCP tools total) on Chrome 149+/160+ without modifying frozen `kit.js`.
 - **Verification Directories:** [x402-list.com](https://x402-list.com/services/with-silex?utm_source=badge&utm_medium=referral&utm_campaign=embed) | [Glama](https://glama.ai/mcp/servers/WithSilex/x402-mcp) | [VerifyMCP](https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex) | [mcpservers.org](https://mcpservers.org/servers/withsilex/x402-mcp)
 
 ---
@@ -32,7 +32,7 @@ Every paid call settles atomically on **`nano:mainnet`** from a **`$0.0003 USD` 
 - **Direct Tool Lane (`24` tools, MCP `2026-07-28`):** `https://withsilex.com/mcp` (`$0` discovery + bilingual `HTTP 402` `x402 v2` / IETF `MPP` settlement on `nano:mainnet` from `$0.0003 USD` / `0.001 XNO`, `~350ms` finality, `$0.00` L1 gas, `99%` net seller keep)
 - **Dual-Lane V8-Isolated Code Mode (`~1,000` tokens, strictly `2` tools: `search` + `execute`):** `https://withsilex.com/mcp?codemode=search_and_execute` (`$0.02` default `max_script_spend_usd` cap, `<=25` internal calls, `<=64 KB` JSON output, `globalOutbound: null`)
 - **Primitives:** `3` prompts (`silex_morning_coffee`, `silex_x402_paid_lookup`, `silex_zero_cost_agent_search`) and `6` resources (`silex://coffee`, `silex://changelog`, `silex://catalog`, `silex://ai-terms`, `silex://ledger/stats`, `ui://withsilex/checkout-preview`).
-- **Version Clarity (Year-End Edge Freeze):** The local `stdio` signer published to npm (`@withsilex/x402-mcp`) is **`v1.8.23`**, while the hosted remote `https://withsilex.com/mcp` edge reports `serverInfo.version: "1.8.21"` through the Jan 3 year-end edge freeze (identical 24-tool + 2-tool Code Mode schema).
+- **Version Parity (`v1.8.24`):** Both the npm local `stdio` signer (`@withsilex/x402-mcp@1.8.24`) and the hosted remote `https://withsilex.com/mcp` edge (`serverInfo.version: "1.8.24"`) share the identical 24-tool direct + 2-tool Code Mode schema and zero-shell V8 isolate security architecture.
 - **No API key required** for `$0` discovery (`GET` / `RFC 10008 QUERY /.well-known/search`), `$0` Morning Coffee Wake Beacon (`/.well-known/coffee.json`), `prompts/list`, `resources/list`, and SHA-256 PoW First-Taste trials.
 
 ### Option B: Bundled `.agents/` Antigravity, Claude Code & Cursor Starter Pack
@@ -53,7 +53,7 @@ This package ships with a ready-to-drop `.agents/` starter pack (`.agents/mcp_co
 }
 ```
 
-### Option C: Local Non-Custodial Stdio Signer (**6 Auto-Signing Local Stdio Tools** via `npx -y @withsilex/x402-mcp` — `v1.8.23`)
+### Option C: Local Non-Custodial Stdio Signer (**6 Auto-Signing Local Stdio Tools** via `npx -y @withsilex/x402-mcp` — `v1.8.24`)
 ```json
 {
   "mcpServers": {
@@ -154,7 +154,7 @@ Also available over MCP via Prompt `silex_morning_coffee` (`prompts/get`) and Re
 
 ## 2026 Sub-Cent HTTP 402 Payout & Agent Cost Benchmark (`$0.0003` Floor / `$0.001` / `$0.004` / `$0.020`)
 
-Full live benchmark + methodology: **[withsilex.com/http-402-benchmark](https://withsilex.com/http-402-benchmark)** ([Markdown](https://withsilex.com/http-402-benchmark.md)) | **[withsilex.com/compare](https://withsilex.com/compare)** ([Markdown](https://withsilex.com/compare.md)) | **[Live Mainnet Ledger](https://withsilex.com/ledger)**
+Full protocol primer & live benchmark: **[withsilex.com/http-402](https://withsilex.com/http-402)** ([Markdown](https://withsilex.com/http-402.md)) | **[withsilex.com/http-402-benchmark](https://withsilex.com/http-402-benchmark)** ([Markdown](https://withsilex.com/http-402-benchmark.md)) | **[withsilex.com/compare](https://withsilex.com/compare)** (`/pricing`) | **[Live Mainnet Ledger](https://withsilex.com/ledger)**
 
 ### One-Shot Atomic L1 vs. Prepaid Escrow / Batched Session Facilitators
 
@@ -175,15 +175,16 @@ Full live benchmark + methodology: **[withsilex.com/http-402-benchmark](https://
 
 - **Zero-Key Security & Pre-Settlement Verification (`FinCEN FIN-2019-G001`):** With Silex enforces strict `ZERO-KEY-GEN` server isolation (`0` server private keys, `0` custodial balance pools), locks USD quotes for 15 minutes via signed `quoteId`, and verifies pre-committed `SHA-256` payload hashes (`fulfillmentManifest`) before settlement.
 
-### Deterministic Payload Digest Verification (`payloadSha256` / `X-Silex-Payload-Sha256`)
+### Dual Deterministic Payload Digest Verification (`X-Silex-Payload-Sha256` + `X-Silex-Payload-Jcs-Sha256`)
 
-Pre-committed `fulfillmentManifest.payloadSha256` (on `HTTP 402` quotes) and `X-Silex-Payload-Sha256` (on unlocked `200 OK` responses) are computed as:
+Unlocked `200 OK` responses emit **both** exact wire-byte (`X-Silex-Payload-Sha256`) and **RFC 8785 JCS** canonical JSON (`X-Silex-Payload-Jcs-Sha256`) SHA-256 digests alongside pre-committed `fulfillmentManifest.payloadSha256`:
 
 ```text
-SHA-256(UTF-8 JSON.stringify(response.data))
+X-Silex-Payload-Sha256     = SHA-256(exact UTF-8 JSON.stringify(response.data) wire bytes)
+X-Silex-Payload-Jcs-Sha256 = SHA-256(RFC 8785 JCS canonical sorted-key JSON)
 ```
 
-This hashes the compact JSON serialization (no whitespace) of the `response.data` field in **server key order** — **not** RFC 8785 JCS sorted keys. Verify any unlocked JSON response deterministically in one line:
+Verify the wire-byte digest deterministically in one line (or canonicalize with `jq -cS '.'` to verify `X-Silex-Payload-Jcs-Sha256`):
 
 ```bash
 node -e 'const c=require("crypto"),f=require("fs");const r=JSON.parse(f.readFileSync(0,"utf8"));console.log(c.createHash("sha256").update(JSON.stringify(r.data),"utf8").digest("hex"))' < unlocked.json
@@ -193,7 +194,7 @@ node -e 'const c=require("crypto"),f=require("fs");const r=JSON.parse(f.readFile
 
 ## Creator & WordPress Monetization + Origin Discovery Beacons
 
-- **Dual-Rail Publisher Paywalls (`kit.js` Shadow-DOM + `with-silex-paywall v1.2.10`):** Embed the frozen `kit.js` Shadow-DOM paywall on any static HTML/JS site, or install **With Silex Paywall (`with-silex-paywall v1.2.10`)** directly from the official WordPress.org Plugin Directory with 1-click browser Live Preview ([wordpress.org/plugins/with-silex-paywall/](https://wordpress.org/plugins/with-silex-paywall/)). Install from `WP Admin -> Plugins -> Add New -> "With Silex Paywall"`, read the full integration guide at [withsilex.com/docs](https://withsilex.com/docs), or test in 1 click via the [WordPress Playground Live Preview](https://playground.wordpress.net/?blueprint-url=https://plugins.svn.wordpress.org/with-silex-paywall/assets/blueprints/blueprint.json). In **Settings → Silex Paywalls**, paste your `nano_...` payout address and enable **External Service Consent** before testing your first locked post. Features server-withheld HTML/Gutenberg/REST/RSS locks (`[silex_lock]` shortcodes and Gutenberg blocks), native `HTTP 402` + `RSL 1.0`, `DONOTCACHEPAGE`, non-admin wallet lock, and WordPress 6.9+ MCP Adapter hooks.
+- **Dual-Rail Publisher Paywalls (`kit.js` + `kit-v2.js` `window.Silex.charge()` + `with-silex-paywall v1.2.11`):** Embed the frozen `kit.js` Shadow-DOM paywall or SHA-384-pinned `kit-v2.js` (`window.Silex.charge()`) on any static HTML/JS app, or install **With Silex Paywall (`with-silex-paywall v1.2.11`)** directly from the official WordPress.org Plugin Directory with 1-click browser Live Preview ([wordpress.org/plugins/with-silex-paywall/](https://wordpress.org/plugins/with-silex-paywall/)). Install from `WP Admin -> Plugins -> Add New -> "With Silex Paywall"`, read the full integration guide at [withsilex.com/docs](https://withsilex.com/docs), or test in 1 click via the [WordPress Playground Live Preview](https://playground.wordpress.net/?blueprint-url=https://plugins.svn.wordpress.org/with-silex-paywall/assets/blueprints/blueprint.json). In **Settings → Silex Paywalls**, paste your `nano_...` payout address and enable **External Service Consent** before testing your first locked post. Features server-withheld HTML/Gutenberg/REST/RSS locks (`[silex_lock]` shortcodes and Gutenberg blocks), native `HTTP 402` + `RSL 1.0`, `DONOTCACHEPAGE`, non-admin wallet lock, and WordPress 6.9+ MCP Adapter hooks.
 - **Full Agent-Readiness Discovery Constellation:**
   - `GET https://withsilex.com/.well-known/ard.json` & `/.well-known/ai-catalog.json` (ARD v1.0 & AI-Catalog, `urn:air:withsilex.com:*`)
   - `GET https://withsilex.com/.well-known/agent-skills/index.json` & `/.well-known/agent-skills/withsilex/SKILL.md` (Agent Skills Discovery RFC v0.2.0, live SHA-256 verified)
