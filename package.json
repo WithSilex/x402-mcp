@@ -5,6 +5,14 @@
   "license": "MIT",
   "type": "module",
   "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./middleware": {
+      "types": "./middleware/index.d.ts",
+      "import": "./middleware/index.js",
+      "default": "./middleware/index.js"
+    }
+  },
   "bin": {
     "withsilex-x402-mcp": "bin/cli.js",
     "x402-mcp": "bin/cli.js"
@@ -12,6 +20,7 @@
   "files": [
     "bin/",
     ".agents/",
+    "middleware/",
     "index.js",
     "README.md",
     "SECURITY.md",
@@ -25,7 +34,8 @@
     "provenance": true
   },
   "scripts": {
-    "start": "node ./bin/cli.js"
+    "start": "node ./bin/cli.js",
+    "test:middleware": "node --test ./middleware/middleware.test.mjs"
   },
   "keywords": [
     "mcp",
