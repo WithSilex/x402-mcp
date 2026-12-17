@@ -1,5 +1,7 @@
 # @withsilex/x402-mcp — Non-Custodial Agentic Commerce Infrastructure (HTTP 402 + MCP + A2A on Feeless Nano $XNO)
 
+[![Tested with x402-conformance · Optitransfer](https://atsp-protocol.github.io/x402-conformance/badge/with-silex.svg)](https://atsp-protocol.github.io/x402-conformance/matrix/#with-silex) Conformance tested by [Optitransfer/x402-conformance](https://atsp-protocol.github.io/x402-conformance/matrix/#with-silex)
+
 [![With Silex on x402-list](https://x402-list.com/badge/with-silex.svg)](https://x402-list.com/services/with-silex?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 [![With Silex uptime on x402-list](https://x402-list.com/badge/with-silex.svg?data=uptime)](https://x402-list.com/services/with-silex?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 [![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/with-silex-paywall?label=WordPress.org%20Plugin&color=22c55e)](https://wordpress.org/plugins/with-silex-paywall/)
