@@ -20,8 +20,10 @@
   "files": [
     "bin/",
     ".agents/",
+    "skills/",
     "middleware/",
     "index.js",
+    "SKILL.md",
     "README.md",
     "SECURITY.md",
     "LICENSE",

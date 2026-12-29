@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.withsilex/x402-mcp",
   "title": "With Silex x402 MCP",
-  "description": "24-tool MCP & HTTP 402 feeless Nano ($XNO) rail + $0 coffee wake beacon & Code Mode.",
+  "description": "24-tool MCP & pure-$XNO HTTP 402 rail (1,845 shelves, 3 preflight gates, Code Mode).",
   "version": "1.8.26",
   "websiteUrl": "https://withsilex.com",
   "repository": {
@@ -54,7 +54,8 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "registryVersion": "1.8.24",
+      "registryVersion": "1.8.44",
+      "packageVersion": "1.8.26",
       "fallbackRegistryName": "io.github.WithSilex/x402-mcp",
       "protocolVersion": "2026-07-28",
       "supportedProtocolVersions": [
@@ -66,11 +67,14 @@
         "2024-11-05"
       ],
       "custodyModel": "non-custodial-FIN-2019-G001",
+      "x402Conformance": "8/8 (100% applicable; P5 EVM/Solana-only N/A)",
       "directToolsCount": 24,
       "codeModeToolsCount": 2,
       "localStdioToolsCount": 6,
       "promptsCount": 3,
       "resourcesCount": 6,
+      "ondemandShelvesCount": 1845,
+      "ondemandBundlesCount": 168,
       "liveTelemetryStreams": 53,
       "livingEncyclopediaBranches": 13,
       "coffeeWakeBeacon": "https://withsilex.com/.well-known/coffee.json",
@@ -78,6 +82,13 @@
       "apiCatalog": "https://withsilex.com/.well-known/api-catalog",
       "agentSearch": "https://withsilex.com/.well-known/search",
       "x402Discovery": "https://withsilex.com/.well-known/x402",
+      "kitManifestUrl": "https://withsilex.com/kit.json",
+      "apisJsonUrl": "https://withsilex.com/apis.json",
+      "paycheckManifestUrl": "https://withsilex.com/.well-known/paycheck.json",
+      "foundryUrl": "https://withsilex.com/realm/foundry",
+      "playgroundUrl": "https://withsilex.com/playground",
+      "xnoRoiUrl": "https://withsilex.com/api/x402/xno-roi",
+      "swapIntentUrl": "https://withsilex.com/api/x402/swap-intent",
       "benchmarkUrl": "https://withsilex.com/http-402-benchmark",
       "docsUrl": "https://withsilex.com/docs",
       "wordpressPlugin": "https://wordpress.org/plugins/with-silex-paywall/",
@@ -87,7 +98,8 @@
       "jwksUrl": "https://withsilex.com/.well-known/jwks.json",
       "ledgerExportUrl": "https://withsilex.com/api/v1/ledger/export",
       "verifyMcpUrl": "https://verifymcp.io/servers/com-withsilex-x402-mcp/withsilex",
-      "starterPack": ".agents/mcp_config.json"
+      "starterPack": ".agents/mcp_config.json",
+      "skillFile": "skills/withsilex-x402/SKILL.md"
     }
   }
 }
