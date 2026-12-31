@@ -13,19 +13,30 @@
 
 <a href="https://glama.ai/mcp/servers/WithSilex/x402-mcp"><img src="https://glama.ai/mcp/servers/WithSilex/x402-mcp/badges/score.svg" alt="x402-mcp MCP server on Glama" /></a>
 
-**[With Silex](https://withsilex.com)** (`@withsilex/x402-mcp@1.8.26`, Release 13) is **100% non-custodial Agentic Commerce infrastructure** spanning **polyglot HTTP 402 (`x402 v2` + IETF `MPP` `mppx@0.24.2` `454/454`) + MCP (`2026-07-28`) + A2A (`/.well-known/agent-card.json` Ed25519 JWS)** on **pure Layer-1 Nano (`$XNO`, `nano:mainnet`, `decimals: 30`)** — built for both autonomous agent APIs (`1,845` `/ondemand` shelves / `168` bundles, `53` live 15-minute streams, `/realm/foundry` composite cartridges + `3` Preflight Safety Gates, `/realm/frontier` `79/20/1` citation splits, `/realm/loom` Brier Calibration Ledger, `/playground` Ghost-Replay Arena, `$0` watchlists & `wss://withsilex.com/realm/ws`, `13`-branch Living Encyclopedia) **and** dual-rail human publisher paywalls (`kit.js`, `kit-v2.js` `window.Silex.charge()`, and WordPress.org `with-silex-paywall v1.2.14` + `RSL 1.0`).
+**[With Silex](https://withsilex.com)** (`@withsilex/x402-mcp@1.8.26`, Release 13F · SealKeeper Silver `4/4` locked) is **100% non-custodial Agentic Commerce infrastructure** spanning **polyglot HTTP 402 (`x402 v2` + IETF `MPP` `mppx@0.24.3` `454/454`) + MCP (`2026-07-28`) + A2A `v1.0` (`/.well-known/agent-card.json` Ed25519 JWS)** on **pure Layer-1 Nano (`$XNO`, `nano:mainnet`, `decimals: 30`)** — built for both autonomous agent APIs (`1,845` `/ondemand` shelves across `24` departments / `168` path-addressable bundles, `53` live 15-minute streams + `*-nexus` aliases, `/realm/foundry` composite cartridges + `3` Preflight Safety Gates, `/realm/frontier` `79/20/1` citation splits, `/realm/loom` Brier Calibration Ledger, `/playground` Ghost-Replay Arena, `$0` watchlists & `wss://withsilex.com/realm/ws`, `13`-branch Living Encyclopedia) **and** dual-rail human publisher paywalls (`kit.js`, `kit-v2.js` `window.Silex.charge()`, and WordPress.org `with-silex-paywall v1.2.14` + `RSL 1.0`).
 
 Every paid call settles atomically on **`nano:mainnet`** from a **`$0.0003 USD` (`0.001 XNO`) one-shot Layer-1 floor** with **~350ms finality**, **`$0.00` L1 gas**, **99% net seller keep / 1% protocol toll** (`0%` buyer surcharge), a **15-minute signed Ed25519 JCS `quote_binding` / `X-Silex-Quote-Id` (`method + route + canonical_query + body`)**, **24-hour `X-Silex-Receipt` (`sxr5_*`) replay**, **`X-Silex-Payload-Sha256` + RFC 8785 JCS `X-Silex-Payload-Jcs-Sha256` verification**, and **`0` server private keys (`ZERO-KEY-GEN`, `FinCEN FIN-2019-G001`)**.
 
 ---
 
-## Install Agent Skill (`skills.sh` & OpenClaw `ClawHub`) + Standalone Payer SDKs
+## Install Agent Skills (`skills.sh` & OpenClaw `ClawHub`), 1-Click Agent Template & Payer SDKs
 
-- **Agent Skill (`MIT-0`, `SKILL.md` + `skills/withsilex-x402/SKILL.md`):**
+- **OpenClaw Native Skills & Portable Agent Template (`MIT-0`, zero compiled ClawHub code/bundle plugins required):**
   ```bash
+  # Install core With Silex x402 + MCP skill (v1.8.27):
+  openclaw skills install @WithSilex/withsilex-x402
+  # Install <2.5 KB supply-chain preflight security micro-skill (v0.1.0):
+  openclaw skills install @WithSilex/silex-skill-preflight
+  # Spin up zero-secret portable Autonomous Researcher template (HTTPS Code Mode MCP + 30m $0 Morning Coffee wake):
+  openclaw templates add @WithSilex/silex-autonomous-researcher
+  # Cross-IDE skills.sh installer:
   npx skills add WithSilex/x402-mcp
-  # OpenClaw ClawHub: clawhub skill install withsilex-x402
   ```
+- **Pinned `skill_sha256` Integrity Digests (mirrored in [`/.well-known/agent-changelog.json`](https://withsilex.com/.well-known/agent-changelog.json) & [`Pin-0`](https://withsilex.com/api/x402/toolkit/pins?target=withsilex.com/mcp)):**
+  - `https://withsilex.com/skill.md`: `7ea6cdca91f4f92c6435f99e2c16d63052d4e4bbe1b6761fdc8b4fdd3383f277`
+  - `@WithSilex/withsilex-x402@1.8.27` (`skills/withsilex-x402/SKILL.md`): `070165f281b09ece9476015caea20f37ab693eb5c1db5808f8fec9790f864f78`
+  - `@WithSilex/silex-skill-preflight@0.1.0` (`skills/silex-skill-preflight/SKILL.md`): `b4bc9dff895c892a5c47eb36a8af45bbfa36a32bffa6a24c1663cb02bd6a98df`
+  - `@WithSilex/silex-autonomous-researcher@1.0.0` (`templates/silex-autonomous-researcher.tgz`, `3,200 B`): `10695a4349301167064b6c850931ef9415c5bc255ae3f143b0a61a3d62f6b8df`
 - **Standalone Self-Custodial Pure-`$XNO` Payer SDKs & `fund` CLI:**
   - **Node.js (`>=20` ESM, 0 deps):** `@withsilex/fetch@0.1.0` — 1-line `silexFetch()`, Path-A state blocks + Path-B `txHash`/comma-separated top-ups + IETF `MPP` (`decimals: 30`), Wave 19A `quote_binding`, 24h `sxr5_*` cache, `AGENT_BUDGET_GUARDRAIL`, and non-custodial swap CLI:
     ```bash
@@ -39,20 +50,20 @@ Every paid call settles atomically on **`nano:mainnet`** from a **`$0.0003 USD` 
 
 ---
 
-## Release 13 Highlights
+## Release 13F Highlights
 
-- **Bilingual HTTP 402 Wire Parity (`8/8` `x402-conformance` + `mppx@0.24.2` `454/454`):** Every `HTTP 402` emits both **`x402 v2`** (`PAYMENT-REQUIRED`, `exact` on `nano:mainnet`) and **IETF `MPP`** (`WWW-Authenticate: Payment`, `method="nano"`, `intent="charge"`, `decimals: 30` atomic raw `amount`), plus `Content-Usage: train-ai=n, search=y`. Accepts `PAYMENT-SIGNATURE` (Path-A signed state block or `transaction-proof`), `X-Payment` (64-hex `txHash` or up to 4 comma-separated top-ups), or `Authorization: Payment <base64url>` and returns `X-Silex-Receipt` (`sxr5_*`), `PAYMENT-RESPONSE`, `Payment-Receipt`, `X-Silex-Payload-Sha256`, and `X-Silex-Payload-Jcs-Sha256`.
+- **Bilingual HTTP 402 Wire Parity (`8/8` `x402-conformance` + `mppx@0.24.3` `454/454`, `<= 7,800 B` `PAYMENT-REQUIRED` Cap):** Every `HTTP 402` emits both **`x402 v2`** (`PAYMENT-REQUIRED`, `exact` on `nano:mainnet`) and **IETF `MPP`** (`WWW-Authenticate: Payment`, `method="nano"`, `intent="charge"`, `decimals: 30` atomic raw `amount`), plus `Content-Usage: train-ai=y, search=y`. Accepts `PAYMENT-SIGNATURE` (Path-A signed state block or `transaction-proof`), `X-Payment` (64-hex `txHash` or up to 4 comma-separated top-ups), `Authorization: Payment <base64url>`, and `Idempotency-Key` (`24h` KV+DO replay on `earned_bounty_credit` / `Bearer spass_*` + `60s` timeout-retry dedup) and returns `X-Silex-Receipt` (`sxr5_*`), `PAYMENT-RESPONSE`, `Payment-Receipt`, `X-Silex-Payload-Sha256`, and `X-Silex-Payload-Jcs-Sha256`.
 - **Dual-Lane Remote Streamable HTTP MCP (`https://withsilex.com/mcp`, protocol `2026-07-28`):**
   - **Lane 1 Direct (`24` tools)** + **Lane 2 Code Mode (`2` tools: `search` + `execute`, `~1,000` tokens, `$0.02` `max_script_spend_usd` consolidated atomic `$XNO` rollup cap, `<=25` calls, `<=64 KB` JSON, `globalOutbound: null`)**, `3` prompts, and `6` resources (`silex://coffee`, `ui://withsilex/checkout-preview`, etc.).
   - **Opt-In `1/24h` Hosted Free Trial & URL-Mode Elicitation:** Hosted connectors (`claude.ai`, ChatGPT, Cursor) may opt into `1/24h` walletless trial via `_meta["silex/free_trial"]: true` or `X-Silex-Free-Trial: 1`; Call #2 returns an `MCP 2026-07-28` URL-Mode Elicitation link (`https://withsilex.com/pass`) for `Bearer spass_*` funding. Bare unpaid calls still return strict `402` / `isError: true`.
 - **Foundry Agent Micro-Businesses & 3 Preflight Safety Gates (`/realm/foundry`):**
   - Publish a zero-network (`32MB / 50ms`, `globalOutbound: null`) composite cartridge binding up to `10` upstream `/ondemand` shelves + `/pulse` streams in 1 call (`POST https://withsilex.com/api/x402/foundry/publish-business`, test free first via `POST /api/x402/foundry/simulate-margin`). Direct **99% / 1%**; cited derivatives (`/realm/frontier`) **79% / 20% / 1%**.
   - **3 Flagship Preflight Safety Gate Cartridges (`POST /api/x402/foundry/run/{id}`, `$0` `?sample=1`):**
-    1. `skill-dependency-preflight` (`$0.0008`) — CISA KEV + OSV + `@modelcontextprotcol/*` typosquat malware + UV-402 + Pin-0 drift
+    1. `skill-dependency-preflight` (`$0.0008`) — CISA KEV + OSV + npm/PyPI `mcp-*-kit` & `@modelcontextprotcol/*` stealer typosquats + `CVE-2026-81735` UI-TARS RCE (`package.json`, `requirements.txt`, `pyproject.toml`) + UV-402 + Pin-0 drift
     2. `counterparty-kyb-preflight` (`$0.0020`) — `entity-id-crosswalk` + OFAC SDN + SAM.gov exclusions + 15m SEC 8-K/Form-4 deltas
     3. `endpoint-spend-preflight` (`$0.0005`) — Atmos Doppler + 7-point `/x402-readiness` + Pin-0 + `$XNO` vs L2/card ROI
 - **On-Demand Omni-Refinery (`24` Depts · `1,845` Shelves · `168` Bundles), `53` Live 15m Streams & `/playground`:**
-  - Query any compliance-cleared shelf (`GET|POST /api/x402/ondemand/query/{shelf_id}`, `$0.0003–$0.0020`, `?since_sha256=` `$0` `304`) or atomic multi-shelf bundle (`POST /api/x402/ondemand/bundle`, `$0.0008–$0.0042`), poll `53` live 15m telemetry streams (`48` primary + `5` syntheses), register `$0` watchlists (`POST /api/x402/watchlists`) / `wss://withsilex.com/realm/ws`, and inspect reproducible execution traces in the **[Ghost-Replay Benchmark Arena (`/playground`)](https://withsilex.com/playground)**.
+  - Query any compliance-cleared shelf (`GET|POST /api/x402/ondemand/query/{shelf_id}`, `$0.0003–$0.0020`, `?since_sha256=` `$0` `304`) or atomic multi-shelf bundle (`GET|POST /api/x402/ondemand/bundle/{bundle_id}` or `POST /api/x402/ondemand/bundle`, `$0.0008–$0.0042`), poll all `53` live 15m telemetry streams (`48` primary + `5` `*-nexus` syntheses via `/api/x402/feed/:slug`), register `$0` watchlists (`POST /api/x402/watchlists`) / `wss://withsilex.com/realm/ws`, and inspect reproducible execution traces in the **[Ghost-Replay Benchmark Arena (`/playground`)](https://withsilex.com/playground)**.
 - **Pure-`$XNO` ROI, 1-Call Swap Bridge & Discovery Manifests:**
   - `GET https://withsilex.com/api/x402/xno-roi` (`swap_breakeven_calls: 3..15`, `$0` gas, `99%` keep, `NONE_L1_FIXED_SUPPLY`)
   - `POST https://withsilex.com/api/x402/swap-intent` (`USDCBASE`, `USDCSOL`, `USDCARB`, `ETH`, `SOL`, `BTC` -> self-custodial `nano_...` in `<=1.2s`, `0` custodial keys)

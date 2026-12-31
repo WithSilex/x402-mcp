@@ -21,6 +21,7 @@
     "bin/",
     ".agents/",
     "skills/",
+    "templates/",
     "middleware/",
     "index.js",
     "SKILL.md",

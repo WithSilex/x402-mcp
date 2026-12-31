@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "id": "@WithSilex/silex-autonomous-researcher",
+  "slug": "silex-autonomous-researcher",
+  "name": "With Silex Autonomous Researcher",
+  "version": "1.0.0",
+  "license": "MIT-0",
+  "category": "research",
+  "description": "Zero-secret portable OpenClaw autonomous research agent connected to With Silex Code Mode MCP, $0 Morning Coffee delta-wake, 1,845 On-Demand shelves, and pure-$XNO preflight safety gates.",
+  "topics": [
+    "http-402",
+    "x402",
+    "mcp",
+    "nano-xno",
+    "research"
+  ],
+  "custody": "non-custodial-FIN-2019-G001",
+  "skills": [
+    {
+      "id": "@WithSilex/withsilex-x402",
+      "version": "1.8.27"
+    },
+    {
+      "id": "@WithSilex/silex-skill-preflight",
+      "version": "0.1.0",
+      "optional": true
+    }
+  ],
+  "mcpServers": {
+    "withsilex-codemode": {
+      "transport": "streamable-http",
+      "url": "https://withsilex.com/mcp?codemode=search_and_execute",
+      "timeoutSeconds": 60
+    }
+  },
+  "schedules": [
+    {
+      "id": "silex_morning_coffee",
+      "cron": "*/30 * * * *",
+      "command": "node ./scripts/morning-coffee-wake.mjs",
+      "description": "$0.00 Morning Coffee delta-wake beacon check returning NO_REPLY on HTTP 304 unchanged state."
+    }
+  ],
+  "guardrails": {
+    "zeroSecretsInTemplate": true,
+    "zeroLocalStdioServers": true,
+    "defaultMaxPerCallUsd": 0.01,
+    "defaultMaxDailyUsd": 0.25,
+    "settlementRail": "nano:mainnet"
+  }
+}

@@ -1,0 +1,52 @@
+name: Publish @withsilex/x402-mcp with OIDC SLSA Provenance
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 with npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Enforce zero lifecycle install scripts
+        run: |
+          node -e '
+            const pkg = require("./package.json");
+            const s = pkg.scripts || {};
+            const forbidden = ["preinstall", "install", "postinstall", "prepare"];
+            const found = forbidden.filter((k) => Boolean(s[k]));
+            if (found.length > 0) {
+              console.error("Forbidden lifecycle scripts found:", found);
+              process.exit(1);
+            }
+            console.log("Zero lifecycle install scripts verified.");
+          '
+
+      - name: Install dependencies (scripts disabled)
+        run: npm ci --ignore-scripts
+
+      - name: Run npm security audit (zero advisories)
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Run package tests
+        run: npm run test:middleware
+
+      - name: Publish with OIDC SLSA provenance (Trusted Publisher)
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
